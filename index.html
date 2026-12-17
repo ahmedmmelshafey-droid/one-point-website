@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>وان بوينت | One Point - أحمد الشافعي | خدمات الكهرباء والحلول الرقمية بأشمون</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo & Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        tajawal: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        darkBg: '#0B0F19',
+                        darkCard: '#111827',
+                        darkBorder: '#1F2937',
+                        electricAmber: '#F59E0B',
+                        electricCyan: '#38BDF8',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #0B0F19;
+            color: #F9FAFB;
+            overflow-x: hidden;
+        }
+        /* تأثير الإضاءة الخلفية */
+        .hero-glow {
+            background: radial-gradient(circle at 80% 20%, rgba(245, 158, 11, 0.14) 0%, transparent 45%),
+                        radial-gradient(circle at 20% 80%, rgba(56, 189, 248, 0.14) 0%, transparent 45%);
+        }
+        .glass-card {
+            background: rgba(17, 24, 39, 0.78);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-card:hover {
+            border-color: rgba(245, 158, 11, 0.4);
+            transform: translateY(-4px);
+        }
+        /* شبكة خلفية هندسية */
+        .circuit-pattern {
+            background-image: radial-gradient(rgba(56, 189, 248, 0.12) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+    </style>
+</head>
+<body class="circuit-pattern selection:bg-amber-500 selection:text-gray-900">
+
+    <!-- ==================== 1. شريط التنقل (Navbar) ==================== -->
+    <header class="fixed top-0 inset-x-0 z-50 glass-card border-b border-gray-800/80 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- الشعار -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-500 to-cyan-500 p-0.5 shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform">
+                        <div class="w-full h-full bg-darkBg rounded-[10px] flex items-center justify-center">
+                            <i class="fa-solid fa-bolt text-amber-400 text-lg"></i>
+                            <span class="w-2 h-2 rounded-full bg-cyan-400 -mr-1 -mt-3 animate-ping"></span>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="text-xl font-black tracking-tight text-white block leading-none">وان بوينت</span>
+                        <span class="text-xs font-bold text-cyan-400 tracking-widest uppercase">One Point</span>
+                    </div>
+                </a>
+
+                <!-- روابط سطح المكتب -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-bold text-gray-300">
+                    <a href="#home" class="hover:text-amber-400 transition-colors">الرئيسية</a>
+                    <a href="#about" class="hover:text-amber-400 transition-colors">من نحن</a>
+                    <a href="#services" class="hover:text-amber-400 transition-colors">خدماتنا</a>
+                    <a href="#portfolio" class="hover:text-amber-400 transition-colors">معرض الأعمال</a>
+                    <a href="#reviews" class="hover:text-amber-400 transition-colors">آراء العملاء</a>
+                    <a href="#request" class="hover:text-amber-400 transition-colors">اطلب خدمة</a>
+                </nav>
+
+                <!-- أزرار سريعة + زر الموبايل -->
+                <div class="flex items-center gap-3">
+                    <a href="tel:01026618916"
+                       class="hidden md:inline-flex items-center gap-2 bg-cyan-600 hover:bg-cyan-500 text-white text-sm font-bold px-4 py-2.5 rounded-xl shadow-lg shadow-cyan-600/20 transition-all">
+                        <i class="fa-solid fa-phone text-sm"></i>
+                        <span>اتصل الآن</span>
+                    </a>
+                    <a href="https://wa.me/201026618916?text=السلام%20عليكم%20يا%20بشمهندس%20أحمد%20الشافعي،%20حابب%20أستفسر%20عن%20خدمات%20وان%20بوينت" target="_blank" rel="noopener"
+                       class="hidden sm:inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold px-4 py-2.5 rounded-xl shadow-lg shadow-emerald-600/20 transition-all">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>تواصل واتساب</span>
+                    </a>
+                    <button id="mobileMenuBtn" aria-label="القائمة" class="lg:hidden p-3 rounded-xl bg-gray-800/80 text-gray-200 hover:text-amber-400 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- قائمة الموبايل المنسدلة -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-darkCard border-t border-gray-800 px-4 pt-3 pb-6 space-y-2">
+            <a href="#home" class="mobile-link block py-2.5 px-4 rounded-xl text-gray-200 hover:bg-gray-800 hover:text-amber-400 font-bold">الرئيسية</a>
+            <a href="#about" class="mobile-link block py-2.5 px-4 rounded-xl text-gray-200 hover:bg-gray-800 hover:text-amber-400 font-bold">من نحن</a>
+            <a href="#services" class="mobile-link block py-2.5 px-4 rounded-xl text-gray-200 hover:bg-gray-800 hover:text-amber-400 font-bold">خدماتنا</a>
+            <a href="#portfolio" class="mobile-link block py-2.5 px-4 rounded-xl text-gray-200 hover:bg-gray-800 hover:text-amber-400 font-bold">معرض الأعمال</a>
+            <a href="#reviews" class="mobile-link block py-2.5 px-4 rounded-xl text-gray-200 hover:bg-gray-800 hover:text-amber-400 font-bold">آراء العملاء</a>
+            <a href="#request" class="mobile-link block py-2.5 px-4 rounded-xl text-amber-400 bg-amber-500/10 font-bold">اطلب معاينة أو خدمة</a>
+            <div class="grid grid-cols-2 gap-2 pt-2">
+                <a href="tel:01026618916" class="flex items-center justify-center gap-2 bg-cyan-600 hover:bg-cyan-500 text-white font-bold py-3 rounded-xl text-sm">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>اتصال مباشر</span>
+                </a>
+                <a href="https://wa.me/201026618916?text=السلام%20عليكم%20يا%20بشمهندس%20أحمد%20الشافعي،%20حابب%20أستفسر%20عن%20خدمات%20وان%20بوينت" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 rounded-xl text-sm">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>واتساب</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. القسم الرئيسي (Hero Section) ==================== -->
+    <section id="home" class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 hero-glow overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- النص الرئيسي -->
+                <div class="lg:col-span-7 text-center lg:text-right space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-800/90 border border-gray-700 text-xs sm:text-sm font-bold text-amber-400">
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
+                        <span>نخدم مدينة أشمون وجميع قرى المركز بالمنوفية</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-white leading-tight">
+                        وان بوينت <span class="text-transparent bg-clip-text bg-gradient-to-l from-amber-400 to-cyan-400">(One Point)</span>
+                        <span class="block text-2xl sm:text-4xl lg:text-4xl mt-3 text-gray-200 font-extrabold">
+                            نقطة التقاء الخبرة الفنية والحلول الرقمية
+                        </span>
+                    </h1>
+
+                    <p class="font-tajawal text-gray-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        معاك <strong class="text-white">أحمد الشافعي</strong> — نجمع بين تأسيس وتشطيب شبكات الكهرباء الحديثة وتجهيز المشاريع بدقة وأمانة، وبين حلول تكنولوجيا التعليم وتطوير المواقع والأدوات الرقمية، في مكان واحد يريحك من اللف والمماطلة.
+                    </p>
+
+                    <!-- أزرار الإجراء -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#request" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-l from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-gray-950 font-black px-7 py-4 rounded-2xl shadow-xl shadow-amber-500/20 transition-all">
+                            <i class="fa-solid fa-calendar-check"></i>
+                            <span>اطلب معاينة أو خدمة الآن</span>
+                        </a>
+                        <a href="#services" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gray-800/80 hover:bg-gray-800 border border-gray-700 text-white font-bold px-7 py-4 rounded-2xl transition-all">
+                            <span>استكشف خدماتنا</span>
+                            <i class="fa-solid fa-arrow-down text-cyan-400"></i>
+                        </a>
+                    </div>
+
+                    <!-- شارات الثقة -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-6 border-t border-gray-800/80">
+                        <div class="flex items-center justify-center lg:justify-start gap-2.5 text-sm text-gray-300">
+                            <i class="fa-solid fa-circle-check text-amber-400 text-base"></i>
+                            <span>مقايسات دقيقة وأسعار واضحة</span>
+                        </div>
+                        <div class="flex items-center justify-center lg:justify-start gap-2.5 text-sm text-gray-300">
+                            <i class="fa-solid fa-clock text-cyan-400 text-base"></i>
+                            <span>التزام بالمواعيد في أشمون وقراها</span>
+                        </div>
+                        <div class="flex items-center justify-center lg:justify-start gap-2.5 text-sm text-gray-300">
+                            <i class="fa-solid fa-microchip text-amber-400 text-base"></i>
+                            <span>دمج الهندسة بالتكنولوجيا الحديثة</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- بطاقة بصرية تفاعلية تعبر عن الدمج بين الكهرباء والتكنولوجيا -->
+                <div class="lg:col-span-5">
+                    <div class="glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden border border-gray-700/70 shadow-2xl">
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="text-xs font-bold px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">منظومة متكاملة 2×1</span>
+                            <div class="flex gap-1.5">
+                                <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
+                                <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+                                <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                            </div>
+                        </div>
+
+                        <!-- المسار الأول -->
+                        <div class="p-4 rounded-2xl bg-gray-900/90 border border-amber-500/20 mb-4">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0 text-xl">
+                                    <i class="fa-solid fa-plug-circle-bolt"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-extrabold text-white text-base">الهندسة الكهربائية وتجهيز المشاريع</h3>
+                                    <p class="font-tajawal text-xs text-gray-400 mt-1 leading-relaxed">
+                                        تأسيس وتشطيب المنازل والمحلات، لوحات التوزيع والحماية، وتأمين خطوط التشغيل للمشاريع التجارية بخامات معتمدة.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- نقطة الربط -->
+                        <div class="flex justify-center my-2">
+                            <div class="w-9 h-9 rounded-full bg-gradient-to-br from-amber-500 to-cyan-500 flex items-center justify-center text-gray-950 font-black text-xs shadow-lg">
+                                <i class="fa-solid fa-link"></i>
+                            </div>
+                        </div>
+
+                        <!-- المسار الثاني -->
+                        <div class="p-4 rounded-2xl bg-gray-900/90 border border-cyan-500/20 mt-2">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center shrink-0 text-xl">
+                                    <i class="fa-solid fa-laptop-code"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-extrabold text-white text-base">تكنولوجيا التعليم والحلول الرقمية</h3>
+                                    <p class="font-tajawal text-xs text-gray-400 mt-1 leading-relaxed">
+                                        بناء المواقع التعريفية لأصحاب المشاريع، أدوات تعليمية تفاعلية، وحلول ذكية لتنظيم الشغل.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- إحصائيات سريعة -->
+                        <div class="grid grid-cols-3 gap-3 mt-6 pt-5 border-t border-gray-800 text-center">
+                            <div>
+                                <div class="text-xl font-black text-amber-400">+100%</div>
+                                <div class="text-[11px] text-gray-400">شفافية التسعير</div>
+                            </div>
+                            <div>
+                                <div class="text-xl font-black text-cyan-400">أشمون</div>
+                                <div class="text-[11px] text-gray-400">والقرى المجاورة</div>
+                            </div>
+                            <div>
+                                <div class="text-xl font-black text-emerald-400">24/7</div>
+                                <div class="text-[11px] text-gray-400">دعم واستشارات</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. نبذة عنا (About Section) ==================== -->
+    <section id="about" class="py-20 bg-darkCard/60 border-y border-gray-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-gray-800 to-gray-900 border border-gray-700 p-8 text-center">
+                        <!-- إطار الصورة الشخصية الثابت في قسم من نحن -->
+                        <div class="relative w-32 h-32 mx-auto mb-5">
+                            <div class="w-full h-full rounded-2xl bg-gradient-to-br from-amber-500 to-cyan-500 p-1 shadow-xl overflow-hidden">
+                                <div class="w-full h-full bg-darkBg rounded-xl flex items-center justify-center overflow-hidden relative">
+                                    <img id="founderPhoto" src="./ahmed.jpg" alt="صورة أحمد الشافعي - مؤسس وان بوينت"
+                                         class="w-full h-full object-cover object-top"
+                                         onerror="this.classList.add('hidden'); document.getElementById('founderFallbackIcon').classList.remove('hidden');">
+                                    <i id="founderFallbackIcon" class="hidden fa-solid fa-user-gear text-4xl text-amber-400"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h3 class="text-2xl font-black text-white">أحمد الشافعي — مؤسس وان بوينت</h3>
+                        <p class="text-cyan-400 font-bold text-sm mt-1">تكنولوجيا التعليم والحاسب × هندسة وتأسيس الكهرباء</p>
+                        <p class="font-tajawal text-gray-400 text-sm mt-4 leading-relaxed">
+                            "فكرة <strong class="text-white">وان بوينت (One Point)</strong> بدأت من قناعة بسيطة: العميل في أشمون وقراها يستحق شغل تأسيس كهرباء محترف ومُؤمَّن بأعلى معايير الجودة، وفي نفس الوقت يستفيد من التكنولوجيا الحديثة لتطوير شغله أو تعليمه."
+                        </p>
+
+                        <!-- زر سريع للاتصال المباشر من بطاقة من نحن -->
+                        <div class="mt-5 flex items-center justify-center gap-2.5">
+                            <a href="tel:01026618916"
+                               class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/30 text-xs font-bold transition-all">
+                                <i class="fa-solid fa-phone"></i>
+                                <span dir="ltr">01026618916</span>
+                            </a>
+                        </div>
+
+                        <div class="mt-5 flex flex-wrap justify-center gap-2">
+                            <span class="px-3 py-1 rounded-lg bg-gray-800 text-xs text-gray-300 border border-gray-700">أمانة في التنفيذ</span>
+                            <span class="px-3 py-1 rounded-lg bg-gray-800 text-xs text-gray-300 border border-gray-700">دقة هندسية</span>
+                            <span class="px-3 py-1 rounded-lg bg-gray-800 text-xs text-gray-300 border border-gray-700">حلول ذكية</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-block px-3.5 py-1.5 rounded-lg bg-amber-500/10 text-amber-400 text-xs font-bold border border-amber-500/20">
+                        لماذا وان بوينت؟
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-black text-white leading-snug">
+                        خبرة ميدانية في تأسيس وتشطيب الكهرباء، مدعومة بعقلية تقنية وتعليمية
+                    </h2>
+                    <p class="font-tajawal text-gray-300 text-base leading-relaxed">
+                        الجمع بين الدراسة الأكاديمية في <strong class="text-cyan-400">تكنولوجيا التعليم والحاسب</strong> والخبرة العملية الطويلة في <strong class="text-amber-400">أعمال الكهرباء والمقاولات وتجهيز المشاريع</strong> بيخلينا نتعامل مع كل مشروع بمنهجية علمية: تخطيط سليم للأحمال، تنفيذ منظم، وتقديم حل عملي ومستدام بتكلفة واضحة قبل بدء الشغل.
+                    </p>
+
+                    <div class="grid sm:grid-cols-2 gap-4 pt-2">
+                        <div class="p-4 rounded-2xl bg-darkBg border border-gray-800 flex items-start gap-3.5">
+                            <i class="fa-solid fa-file-invoice-dollar text-amber-400 text-xl mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-white text-base">مقايسات وأسعار واضحة</h4>
+                                <p class="font-tajawal text-xs text-gray-400 mt-1">مفيش مفاجآت في التكلفة؛ بنوضحلك الخامات والمصنعية قبل التنفيذ.</p>
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-darkBg border border-gray-800 flex items-start gap-3.5">
+                            <i class="fa-solid fa-shield-halved text-cyan-400 text-xl mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-white text-base">معايير أمان وحماية عالية</h4>
+                                <p class="font-tajawal text-xs text-gray-400 mt-1">تأمين الأحمال ولوحات التوزيع ضد تذبذب التيار بأحدث قواطع الحماية.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. قسم الخدمات (Services Section) ==================== -->
+    <section id="services" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="px-3.5 py-1.5 rounded-lg bg-cyan-500/10 text-cyan-400 text-xs font-bold border border-cyan-500/20">خدمات متكاملة</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-white mt-3">حلول عملية تغطي احتياجات بيتك، محلك، ومشروعك الرقمي</h2>
+                <p class="font-tajawal text-gray-400 text-base mt-3">اختار التصنيف المناسب عشان تستعرض تفاصيل كل خدمة وتطلبها بضغطة واحدة</p>
+
+                <!-- أزرار فلترة الخدمات -->
+                <div class="inline-flex flex-wrap justify-center gap-2 p-1.5 rounded-2xl bg-darkCard border border-gray-800 mt-7">
+                    <button onclick="filterServices('all', this)" class="service-filter-btn active px-5 py-2.5 rounded-xl text-sm font-bold bg-amber-500 text-gray-950 transition-all">
+                        جميع الخدمات (5)
+                    </button>
+                    <button onclick="filterServices('electrical', this)" class="service-filter-btn px-5 py-2.5 rounded-xl text-sm font-bold text-gray-300 hover:text-white transition-all">
+                        <i class="fa-solid fa-bolt ml-1 text-amber-400"></i> تأسيس الكهرباء والمشاريع
+                    </button>
+                    <button onclick="filterServices('digital', this)" class="service-filter-btn px-5 py-2.5 rounded-xl text-sm font-bold text-gray-300 hover:text-white transition-all">
+                        <i class="fa-solid fa-code ml-1 text-cyan-400"></i> الحلول الرقمية والتعليمية
+                    </button>
+                </div>
+            </div>
+
+            <!-- شبكة الخدمات -->
+            <div id="servicesGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- خدمة 1: كهرباء -->
+                <div class="service-card glass-card rounded-3xl p-7 transition-all duration-300 flex flex-col justify-between" data-category="electrical">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-14 h-14 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-2xl">
+                                <i class="fa-solid fa-house-signal"></i>
+                            </div>
+                            <span class="text-xs font-bold px-3 py-1 rounded-full bg-amber-500/10 text-amber-400">كهرباء ومقاولات</span>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-white mb-3">تأسيس وتشطيب الكهرباء الحديثة</h3>
+                        <p class="font-tajawal text-sm text-gray-400 leading-relaxed mb-5">
+                            تأسيس شبكات الكهرباء للشقق والمنازل والمحلات في أشمون وقراها، تقسيم لوحات التوزيع باحترافية، وتركيب أجهزة الحماية من ارتفاع وانخفاض الجهد.
+                        </p>
+                    </div>
+                    <a href="#request" onclick="preselectService('تأسيس وتشطيب كهرباء')" class="inline-flex items-center gap-2 text-amber-400 hover:text-amber-300 font-bold text-sm pt-3 border-t border-gray-800">
+                        <span>اطلب مقايسة تأسيس</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </a>
+                </div>
+
+                <!-- خدمة 2: تجهيز مشاريع تجارية -->
+                <div class="service-card glass-card rounded-3xl p-7 transition-all duration-300 flex flex-col justify-between" data-category="electrical">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-14 h-14 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-2xl">
+                                <i class="fa-solid fa-store"></i>
+                            </div>
+                            <span class="text-xs font-bold px-3 py-1 rounded-full bg-amber-500/10 text-amber-400">دعم الأعمال</span>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-white mb-3">تجهيز وتأسيس المشاريع التجارية والورش</h3>
+                        <p class="font-tajawal text-sm text-gray-400 leading-relaxed mb-5">
+                            حلول كهربائية متكاملة وتوزيع أحمال للسوبرماركت، العيادات، معامل الألبان، والورش لضمان استمرارية التشغيل بأعلى درجات الأمان.
+                        </p>
+                    </div>
+                    <a href="#request" onclick="preselectService('تجهيز وتأسيس مشروع تجاري')" class="inline-flex items-center gap-2 text-amber-400 hover:text-amber-300 font-bold text-sm pt-3 border-t border-gray-800">
+                        <span>اطلب معاينة لمشروعك</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </a>
+                </div>
+
+                <!-- خدمة 3: مواقع تعريفية -->
+                <div class="service-card glass-card rounded-3xl p-7 transition-all duration-300 flex flex-col justify-between" data-category="digital">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-14 h-14 rounded-2xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-2xl">
+                                <i class="fa-solid fa-globe"></i>
+                            </div>
+                            <span class="text-xs font-bold px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400">حلول رقمية</span>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-white mb-3">تصميم المواقع التعريفية والحضور الرقمي</h3>
+                        <p class="font-tajawal text-sm text-gray-400 leading-relaxed mb-5">
+                            بناء مواقع ويب سريعة ومتجاوبة لأصحاب المهن والمحلات والشركات في أشمون والمنوفية لعرض خدماتهم وربطها بالواتساب وخرائط جوجل.
+                        </p>
+                    </div>
+                    <a href="#request" onclick="preselectService('تصميم موقع إلكتروني')" class="inline-flex items-center gap-2 text-cyan-400 hover:text-cyan-300 font-bold text-sm pt-3 border-t border-gray-800">
+                        <span>ابدأ موقعك الآن</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </a>
+                </div>
+
+                <!-- خدمة 4: تكنولوجيا التعليم -->
+                <div class="service-card glass-card rounded-3xl p-7 transition-all duration-300 flex flex-col justify-between" data-category="digital">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-14 h-14 rounded-2xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-2xl">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                            </div>
+                            <span class="text-xs font-bold px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400">تكنولوجيا التعليم</span>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-white mb-3">تطوير الأدوات والمحتوى التعليمي التفاعلي</h3>
+                        <p class="font-tajawal text-sm text-gray-400 leading-relaxed mb-5">
+                            تصميم منصات مصغرة، اختبارات تفاعلية، وعروض تعليمية احترافية للمعلمين والطلاب والمدربين بأحدث أساليب تكنولوجيا التعليم.
+                        </p>
+                    </div>
+                    <a href="#request" onclick="preselectService('تطوير محتوى أو أداة تعليمية')" class="inline-flex items-center gap-2 text-cyan-400 hover:text-cyan-300 font-bold text-sm pt-3 border-t border-gray-800">
+                        <span>اطلب أداة تعليمية</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </a>
+                </div>
+
+                <!-- خدمة 5: استشارات تقنية -->
+                <div class="service-card glass-card rounded-3xl p-7 transition-all duration-300 flex flex-col justify-between" data-category="digital">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-14 h-14 rounded-2xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-2xl">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            </div>
+                            <span class="text-xs font-bold px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400">أتمتة وذكاء اصطناعي</span>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-white mb-3">استشارات تقنية وتنظيم الأعمال بالذكاء الاصطناعي</h3>
+                        <p class="font-tajawal text-sm text-gray-400 leading-relaxed mb-5">
+                            مساعدة أصحاب المشاريع الصغيرة في استخدام أدوات الذكاء الاصطناعي وجداول الحسابات ونماذج التسعير لتوفير الوقت وزيادة المبيعات.
+                        </p>
+                    </div>
+                    <a href="#request" onclick="preselectService('استشارة تقنية أو تنظيم عمل')" class="inline-flex items-center gap-2 text-cyan-400 hover:text-cyan-300 font-bold text-sm pt-3 border-t border-gray-800">
+                        <span>احجز استشارة تقنية</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. معرض الأعمال (Portfolio Section) ==================== -->
+    <section id="portfolio" class="py-20 bg-darkCard/60 border-y border-gray-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="px-3.5 py-1.5 rounded-lg bg-amber-500/10 text-amber-400 text-xs font-bold border border-amber-500/20">نماذج من أعمالنا</span>
+                    <h2 class="text-3xl sm:text-4xl font-black text-white mt-3">مشاريع نفذناها بدقة واحترافية</h2>
+                </div>
+                <p class="font-tajawal text-gray-400 text-sm max-w-md">اضغط على أي مشروع لعرض تفاصيل التنفيذ والمواصفات الفنية</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- مشروع 1 -->
+                <div onclick="openProjectModal(0)" class="cursor-pointer group glass-card rounded-3xl overflow-hidden transition-all duration-300">
+                    <div class="h-44 bg-gradient-to-br from-amber-500/20 via-gray-900 to-gray-950 flex items-center justify-center relative p-6">
+                        <i class="fa-solid fa-server text-5xl text-amber-400 group-hover:scale-110 transition-transform"></i>
+                        <span class="absolute top-3 right-3 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-gray-900/90 text-amber-400 border border-amber-500/30">أشمون المدينة</span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-extrabold text-white text-base group-hover:text-amber-400 transition-colors">تأسيس لوحة توزيع وحماية شاملة</h3>
+                        <p class="font-tajawal text-xs text-gray-400 mt-2 line-clamp-2">تقسيم أحمال وتأمين شقة سكنية كاملة بقواطع حماية ذكية ضد تذبذب التيار.</p>
+                    </div>
+                </div>
+
+                <!-- مشروع 2 -->
+                <div onclick="openProjectModal(1)" class="cursor-pointer group glass-card rounded-3xl overflow-hidden transition-all duration-300">
+                    <div class="h-44 bg-gradient-to-br from-cyan-500/20 via-gray-900 to-gray-950 flex items-center justify-center relative p-6">
+                        <i class="fa-solid fa-laptop-file text-5xl text-cyan-400 group-hover:scale-110 transition-transform"></i>
+                        <span class="absolute top-3 right-3 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-gray-900/90 text-cyan-400 border border-cyan-500/30">تكنولوجيا التعليم</span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-extrabold text-white text-base group-hover:text-cyan-400 transition-colors">منصة اختبارات وتدريب تفاعلية</h3>
+                        <p class="font-tajawal text-xs text-gray-400 mt-2 line-clamp-2">تطبيق ويب تعليمي بواجهة عربية سهلة لتقييم الطلاب وعرض النتائج الفورية.</p>
+                    </div>
+                </div>
+
+                <!-- مشروع 3 -->
+                <div onclick="openProjectModal(2)" class="cursor-pointer group glass-card rounded-3xl overflow-hidden transition-all duration-300">
+                    <div class="h-44 bg-gradient-to-br from-amber-500/20 via-gray-900 to-gray-950 flex items-center justify-center relative p-6">
+                        <i class="fa-solid fa-microchip text-5xl text-amber-400 group-hover:scale-110 transition-transform"></i>
+                        <span class="absolute top-3 right-3 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-gray-900/90 text-amber-400 border border-amber-500/30">سمادون - أشمون</span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-extrabold text-white text-base group-hover:text-amber-400 transition-colors">تأسيس وتطوير لوحات تحكم تجارية</h3>
+                        <p class="font-tajawal text-xs text-gray-400 mt-2 line-clamp-2">تأهيل لوحات التحكم وتأمين خطوط التشغيل لأحد الأنشطة التجارية بمركز أشمون.</p>
+                    </div>
+                </div>
+
+                <!-- مشروع 4 -->
+                <div onclick="openProjectModal(3)" class="cursor-pointer group glass-card rounded-3xl overflow-hidden transition-all duration-300">
+                    <div class="h-44 bg-gradient-to-br from-cyan-500/20 via-gray-900 to-gray-950 flex items-center justify-center relative p-6">
+                        <i class="fa-solid fa-window-maximize text-5xl text-cyan-400 group-hover:scale-110 transition-transform"></i>
+                        <span class="absolute top-3 right-3 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-gray-900/90 text-cyan-400 border border-cyan-500/30">تطوير مواقع</span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-extrabold text-white text-base group-hover:text-cyan-400 transition-colors">موقع تعريفي ونظام حجز خدمات</h3>
+                        <p class="font-tajawal text-xs text-gray-400 mt-2 line-clamp-2">تصميم واجهة عصرية بالوضع الليلي مع ربط مباشر لطلبات العملاء عبر واتساب.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. آراء العملاء (Reviews Section) ==================== -->
+    <section id="reviews" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="px-3.5 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-400 text-xs font-bold border border-emerald-500/20">ثقة أهل بلدنا</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-white mt-3">ماذا يقول عملاؤنا في أشمون؟</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="glass-card rounded-3xl p-7">
+                    <div class="flex items-center gap-1 text-amber-400 text-sm mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="font-tajawal text-gray-300 text-sm leading-relaxed mb-5">
+                        "أكتر حاجة عجبتني مع البشمهندس أحمد الشافعي هي الوضوح من البداية؛ عمل مقايسة التأسيس بدقة، حدد الخامات المطلوبة، وقال التكلفة قبل ما يبدأ، وشغله نضيف جداً ومرتب."
+                    </p>
+                    <div class="flex items-center gap-3 pt-4 border-t border-gray-800">
+                        <div class="w-10 h-10 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold">م</div>
+                        <div>
+                            <div class="font-bold text-white text-sm">م. محمود عبد العزيز</div>
+                            <div class="text-xs text-gray-400">مدينة أشمون</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-3xl p-7">
+                    <div class="flex items-center gap-1 text-amber-400 text-sm mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="font-tajawal text-gray-300 text-sm leading-relaxed mb-5">
+                        "عملنا مع وان بوينت صفحة تعريفية لمشروعنا ونظام حجز بسيط على الموبايل، بجد فرق معانا في شكلنا قدام الزباين وسهّل التواصل جداً."
+                    </p>
+                    <div class="flex items-center gap-3 pt-4 border-t border-gray-800">
+                        <div class="w-10 h-10 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-bold">إ</div>
+                        <div>
+                            <div class="font-bold text-white text-sm">أ. إسلام عبد الرحمن</div>
+                            <div class="text-xs text-gray-400">صاحب نشاط تجاري - أشمون</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-3xl p-7">
+                    <div class="flex items-center gap-1 text-amber-400 text-sm mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="font-tajawal text-gray-300 text-sm leading-relaxed mb-5">
+                        "التزام في المواعيد وأمانة في الشغل. جالنا القرية في ميعاده بالظبط وأسس لوحة التوزيع والحماية في البيت بأعلى كفاءة. ربنا يبارك في شغلك."
+                    </p>
+                    <div class="flex items-center gap-3 pt-4 border-t border-gray-800">
+                        <div class="w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold">ك</div>
+                        <div>
+                            <div class="font-bold text-white text-sm">أ. كريم السيد</div>
+                            <div class="text-xs text-gray-400">سمادون - مركز أشمون</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. نموذج طلب معاينة أو خدمة (Service Request Form) ==================== -->
+    <section id="request" class="py-20 bg-darkCard/80 border-t border-gray-800">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-card rounded-3xl p-6 sm:p-10 border border-gray-700/80 shadow-2xl">
+                <div class="text-center mb-8">
+                    <span class="px-3.5 py-1.5 rounded-lg bg-amber-500/10 text-amber-400 text-xs font-bold border border-amber-500/20">تواصل سريع ومباشر</span>
+                    <h2 class="text-2xl sm:text-4xl font-black text-white mt-3">اطلب معاينة أو خدمة الآن</h2>
+                    <p class="font-tajawal text-gray-400 text-sm sm:text-base mt-2">
+                        املا البيانات البسيطة دي وهنجهزلك ملخص الطلب لإرساله فوراً على واتساب بدون انتظار
+                    </p>
+                </div>
+
+                <form id="serviceForm" class="space-y-5">
+                    <div class="grid sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="clientName" class="block text-sm font-bold text-gray-200 mb-2">الاسم بالكامل <span class="text-amber-400">*</span></label>
+                            <input type="text" id="clientName" required placeholder="مثال: محمد أحمد"
+                                   class="w-full px-4 py-3.5 rounded-xl bg-darkBg border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:border-amber-400 transition-colors">
+                        </div>
+
+                        <div>
+                            <label for="clientPhone" class="block text-sm font-bold text-gray-200 mb-2">رقم الموبايل / واتساب <span class="text-amber-400">*</span></label>
+                            <input type="tel" id="clientPhone" required placeholder="010xxxxxxxx"
+                                   class="w-full px-4 py-3.5 rounded-xl bg-darkBg border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:border-amber-400 transition-colors text-left" dir="ltr">
+                        </div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="clientArea" class="block text-sm font-bold text-gray-200 mb-2">المنطقة / القرية <span class="text-amber-400">*</span></label>
+                            <select id="clientArea" required
+                                    class="w-full px-4 py-3.5 rounded-xl bg-darkBg border border-gray-700 text-white focus:outline-none focus:border-amber-400 transition-colors">
+                                <option value="مدينة أشمون">مدينة أشمون</option>
+                                <option value="سمادون">سمادون</option>
+                                <option value="شما">شما</option>
+                                <option value="طليا">طليا</option>
+                                <option value="دروة">دروة</option>
+                                <option value="ساقية أبو شعرة">ساقية أبو شعرة</option>
+                                <option value="قرية أخرى بمركز أشمون">قرية أخرى بمركز أشمون</option>
+                                <option value="خارج أشمون / أونلاين">خارج أشمون / خدمة أونلاين</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="serviceType" class="block text-sm font-bold text-gray-200 mb-2">نوع الخدمة المطلوبة <span class="text-amber-400">*</span></label>
+                            <select id="serviceType" required
+                                    class="w-full px-4 py-3.5 rounded-xl bg-darkBg border border-gray-700 text-white focus:outline-none focus:border-amber-400 transition-colors">
+                                <option value="تأسيس وتشطيب كهرباء">تأسيس وتشطيب كهرباء</option>
+                                <option value="تجهيز وتأسيس مشروع تجاري">تجهيز وتأسيس مشروع تجاري</option>
+                                <option value="تصميم موقع إلكتروني">تصميم موقع إلكتروني / صفحة نشاط</option>
+                                <option value="تطوير محتوى أو أداة تعليمية">تطوير محتوى أو أداة تعليمية</option>
+                                <option value="استشارة تقنية أو تنظيم عمل">استشارة تقنية أو تنظيم عمل</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="serviceDetails" class="block text-sm font-bold text-gray-200 mb-2">تفاصيل الطلب أو المشروع</label>
+                        <textarea id="serviceDetails" rows="3" placeholder="اكتب نبذة سريعة عن الخدمة اللي محتاجها عشان نكون جاهزين..."
+                                  class="w-full px-4 py-3.5 rounded-xl bg-darkBg border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:border-amber-400 transition-colors"></textarea>
+                    </div>
+
+                    <button type="submit"
+                            class="w-full py-4 px-6 rounded-2xl bg-gradient-to-l from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-gray-950 font-black text-base shadow-xl shadow-amber-500/20 flex items-center justify-center gap-2 transition-all">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>تجهيز الطلب والإرسال عبر واتساب</span>
+                    </button>
+                </form>
+
+                <!-- صندوق تأكيد الطلب المنسق (يظهر بعد الإرسال) -->
+                <div id="orderConfirmation" class="hidden mt-6 p-5 rounded-2xl bg-emerald-950/50 border border-emerald-500/40 space-y-4">
+                    <div class="flex items-center gap-3 text-emerald-400 font-bold">
+                        <i class="fa-solid fa-circle-check text-xl"></i>
+                        <span>تم تجهيز بيانات طلبك بنجاح!</span>
+                    </div>
+                    <pre id="formattedSummary" class="font-tajawal text-xs sm:text-sm text-gray-200 bg-darkBg/90 p-4 rounded-xl border border-gray-800 whitespace-pre-wrap leading-relaxed"></pre>
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <a id="whatsappDirectLink" href="#" target="_blank" rel="noopener"
+                           class="flex-1 py-3 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center justify-center gap-2 transition-all">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>فتح واتساب وإرسال الطلب الآن</span>
+                        </a>
+                        <button type="button" onclick="copyOrderSummary()"
+                                class="py-3 px-5 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-200 font-bold text-sm flex items-center justify-center gap-2 transition-all">
+                            <i class="fa-regular fa-copy"></i>
+                            <span id="copyBtnText">نسخ التفاصيل</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. الفوتر (Footer) ==================== -->
+    <footer class="bg-darkBg border-t border-gray-800/90 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8 items-center pb-8 border-b border-gray-800">
+                <div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <div>
+                            <span class="text-lg font-black text-white block leading-none">وان بوينت</span>
+                            <span class="text-xs font-bold text-cyan-400">One Point</span>
+                        </div>
+                    </div>
+                    <p class="font-tajawal text-xs text-gray-400 mt-3 max-w-xs leading-relaxed">
+                        نقطة واحدة تجمع بين خدمات تأسيس الكهرباء الاحترافية والحلول الرقمية والتعليمية في مدينة أشمون ومركزها.
+                    </p>
+                </div>
+
+                <div class="text-sm text-gray-400 space-y-2">
+                    <div class="font-bold text-white mb-2">نطاق التغطية والتواصل</div>
+                    <p><i class="fa-solid fa-location-dot text-amber-400 ml-2"></i>مدينة أشمون وجميع قرى المركز - المنوفية</p>
+                    <p><i class="fa-solid fa-globe text-cyan-400 ml-2"></i>الخدمات الرقمية والتعليمية متاحة أونلاين لجميع المحافظات</p>
+                    <p>
+                        <i class="fa-brands fa-whatsapp text-emerald-400 ml-2"></i>
+                        <a href="tel:01026618916" dir="ltr" class="text-gray-200 hover:text-amber-400 font-bold transition-colors">01026618916</a>
+                    </p>
+                </div>
+
+                <div class="flex md:justify-end gap-3">
+                    <a href="https://wa.me/201026618916?text=السلام%20عليكم%20يا%20بشمهندس%20أحمد%20الشافعي،%20حابب%20أستفسر%20عن%20خدمات%20وان%20بوينت" target="_blank" rel="noopener" aria-label="واتساب" class="w-11 h-11 rounded-xl bg-gray-800 hover:bg-emerald-600 text-gray-300 hover:text-white flex items-center justify-center transition-all">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                    </a>
+                    <a href="tel:01026618916" aria-label="اتصال هاتفي" class="w-11 h-11 rounded-xl bg-gray-800 hover:bg-cyan-500 text-gray-300 hover:text-gray-950 flex items-center justify-center transition-all">
+                        <i class="fa-solid fa-phone text-lg"></i>
+                    </a>
+                    <a href="#request" aria-label="اطلب خدمة" class="w-11 h-11 rounded-xl bg-gray-800 hover:bg-amber-500 text-gray-300 hover:text-gray-950 flex items-center justify-center transition-all">
+                        <i class="fa-solid fa-calendar-check text-lg"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-2">
+                <p>© <span id="currentYear"></span> وان بوينت (One Point) - أحمد الشافعي. جميع الحقوق محفوظة.</p>
+                <p>صُمم بعناية لخدمة أهل أشمون والمنوفية</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- زر واتساب عائم -->
+    <a href="https://wa.me/201026618916?text=السلام%20عليكم%20يا%20بشمهندس%20أحمد%20الشافعي،%20عايز%20أستفسر%20عن%20خدمة" target="_blank" rel="noopener" aria-label="تواصل واتساب"
+       class="fixed bottom-6 left-6 z-40 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white shadow-2xl shadow-emerald-500/30 flex items-center justify-center text-2xl hover:scale-110 transition-transform">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- نافذة تفاصيل المشاريع (Modal) -->
+    <div id="projectModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-card max-w-lg w-full rounded-3xl p-6 sm:p-8 border border-gray-700 relative">
+            <button onclick="closeProjectModal()" aria-label="إغلاق" class="absolute top-5 left-5 w-9 h-9 rounded-xl bg-gray-800 text-gray-300 hover:text-white flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <span id="modalBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-amber-500/15 text-amber-400"></span>
+            <h3 id="modalTitle" class="text-2xl font-black text-white mt-3"></h3>
+            <p id="modalDesc" class="font-tajawal text-sm text-gray-300 mt-3 leading-relaxed"></p>
+            <div class="mt-5 p-4 rounded-2xl bg-darkBg border border-gray-800">
+                <div class="text-xs font-bold text-cyan-400 mb-2">أبرز ما تم تنفيذه:</div>
+                <ul id="modalPoints" class="font-tajawal text-xs text-gray-300 space-y-2 list-disc list-inside"></ul>
+            </div>
+            <div class="mt-6 flex justify-end gap-3">
+                <button onclick="closeProjectModal()" class="px-5 py-2.5 rounded-xl bg-gray-800 text-gray-300 text-sm font-bold">إغلاق</button>
+                <a href="#request" onclick="closeProjectModal()" class="px-5 py-2.5 rounded-xl bg-amber-500 text-gray-950 text-sm font-black">اطلب خدمة مماثلة</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JavaScript للتفاعل ==================== -->
+    <script>
+        // رقم الواتساب الخاص بك بالصيغة الدولية
+        const WHATSAPP_NUMBER = "201026618916";
+
+        // رابط ثابت لصورتك الشخصية داخل مجلد الموقع
+        const FOUNDER_PHOTO_URL = "./ahmed.jpg";
+
+        // السنة الحالية في الفوتر
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // تهيئة صورة المؤسس الثابتة
+        (function initFounderPhoto() {
+            const imgEl = document.getElementById('founderPhoto');
+            const iconEl = document.getElementById('founderFallbackIcon');
+            if (!imgEl || !iconEl) return;
+
+            const finalSrc = (FOUNDER_PHOTO_URL && FOUNDER_PHOTO_URL.trim()) || "./ahmed.jpg";
+            imgEl.src = finalSrc;
+            imgEl.classList.remove('hidden');
+            iconEl.classList.add('hidden');
+        })();
+
+        // التحقق مما إذا كان الموقع يعمل داخل معاينة iframe (مثل Canvas)
+        const isInIframe = (() => {
+            try {
+                return window.self !== window.top;
+            } catch (e) {
+                return true;
+            }
+        })();
+
+        // اعتراض الروابط الخارجية داخل المعاينة لمنع رسالة خطأ التنقل
+        document.addEventListener('click', function(e) {
+            const link = e.target.closest('a[href]');
+            if (!link) return;
+            const href = link.getAttribute('href');
+            if (href && href.startsWith('https://wa.me/')) {
+                if (isInIframe) {
+                    e.preventDefault();
+                    showPreviewNotice(href);
+                }
+            }
+        });
+
+        function showPreviewNotice(href) {
+            const confirmation = document.getElementById('orderConfirmation');
+            const summaryEl = document.getElementById('formattedSummary');
+            const directLink = document.getElementById('whatsappDirectLink');
+            
+            let decodedMsg = "السلام عليكم يا بشمهندس أحمد الشافعي، حابب أستفسر عن خدمات وان بوينت";
+            if (href.includes('text=')) {
+                try {
+                    decodedMsg = decodeURIComponent(href.split('text=')[1]);
+                } catch (err) {}
+            }
+
+            summaryEl.textContent = "📞 رقم التواصل / واتساب: 01026618916\n\n💬 نص الرسالة الجاهزة:\n" + decodedMsg;
+            directLink.href = href;
+            confirmation.classList.remove('hidden');
+            confirmation.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // قائمة الموبايل
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // فلترة الخدمات
+        function filterServices(category, btn) {
+            document.querySelectorAll('.service-filter-btn').forEach(b => {
+                b.classList.remove('bg-amber-500', 'text-gray-950');
+                b.classList.add('text-gray-300');
+            });
+            btn.classList.add('bg-amber-500', 'text-gray-950');
+            btn.classList.remove('text-gray-300');
+
+            document.querySelectorAll('.service-card').forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // اختيار الخدمة تلقائياً عند الضغط من كارت الخدمة
+        function preselectService(serviceName) {
+            const select = document.getElementById('serviceType');
+            for (let i = 0; i < select.options.length; i++) {
+                if (select.options[i].value === serviceName) {
+                    select.selectedIndex = i;
+                    break;
+                }
+            }
+        }
+
+        // بيانات المشاريع للمودال
+        const projectsData = [
+            {
+                badge: "أشمون المدينة",
+                title: "تأسيس لوحة توزيع وحماية شاملة",
+                desc: "تنفيذ شبكة كهرباء متكاملة لشقة سكنية بمدينة أشمون مع تقسيم مستقل للأحمال الثقيلة والإنارة لحماية الأجهزة المنزلية.",
+                points: [
+                    "تركيب جهاز حماية رقمي ضد ارتفاع وانخفاض الجهد الكهربائي.",
+                    "توزيع الأحمال على قواطع فرعية معتمدة لسهولة التوزيع والتحكم.",
+                    "استخدام أسلاك نحاسية مطابقة للمواصفات القياسية."
+                ]
+            },
+            {
+                badge: "تكنولوجيا التعليم",
+                title: "منصة اختبارات وتدريب تفاعلية",
+                desc: "تصميم وتطوير تطبيق ويب تعليمي يعمل على الموبايل والكمبيوتر لتدريب الطلاب وتقييم مستواهم بشكل فوري.",
+                points: [
+                    "تصحيح تلقائي للأسئلة مع عرض التغذية الراجعة للطالب.",
+                    "واجهة عربية بسيطة وسريعة تعمل بدون الحاجة لتثبيت تطبيقات.",
+                    "متوافقة مع جميع شاشات الهواتف الذكية."
+                ]
+            },
+            {
+                badge: "سمادون - أشمون",
+                title: "تأسيس وتطوير لوحات تحكم تجارية",
+                desc: "تجهيز وتأهيل لوحة التشغيل لأحد المحلات التجارية بقرية سمادون لضمان استقرار التيار وحماية معدات التبريد.",
+                points: [
+                    "توزيع وتأمين خطوط الأحمال المستمرة.",
+                    "إضافة حماية زمنية لإعادة التشغيل الآمن بعد انقطاع الكهرباء.",
+                    "اختبار الأحمال تحت التشغيل الفعلي."
+                ]
+            },
+            {
+                badge: "تطوير مواقع",
+                title: "موقع تعريفي ونظام حجز خدمات",
+                desc: "بناء موقع إلكتروني احترافي بالوضع الليلي يعرض الخدمات ومعرض الأعمال ويربط العملاء مباشرة بالواتساب.",
+                points: [
+                    "تصميم عصري متجاوب مع الموبايل والتابلت.",
+                    "نموذج طلب خدمة ذكي يجهز رسالة العميل تلقائياً.",
+                    "تهيئة سريعة للرفع على الاستضافات السحابية."
+                ]
+            }
+        ];
+
+        function openProjectModal(index) {
+            const project = projectsData[index];
+            document.getElementById('modalBadge').textContent = project.badge;
+            document.getElementById('modalTitle').textContent = project.title;
+            document.getElementById('modalDesc').textContent = project.desc;
+            const pointsList = document.getElementById('modalPoints');
+            pointsList.innerHTML = '';
+            project.points.forEach(pt => {
+                const li = document.createElement('li');
+                li.textContent = pt;
+                pointsList.appendChild(li);
+            });
+            document.getElementById('projectModal').classList.remove('hidden');
+        }
+
+        function closeProjectModal() {
+            document.getElementById('projectModal').classList.add('hidden');
+        }
+
+        // معالجة نموذج طلب الخدمة
+        document.getElementById('serviceForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('clientName').value.trim();
+            const phone = document.getElementById('clientPhone').value.trim();
+            const area = document.getElementById('clientArea').value;
+            const service = document.getElementById('serviceType').value;
+            const details = document.getElementById('serviceDetails').value.trim() || "لا توجد تفاصيل إضافية";
+
+            const message =
+`السلام عليكم يا بشمهندس أحمد الشافعي (وان بوينت) 👋
+عندي طلب خدمة جديدة:
+• الاسم: ${name}
+• الموبايل: ${phone}
+• المنطقة: ${area}
+• الخدمة المطلوبة: ${service}
+• التفاصيل: ${details}`;
+
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+
+            document.getElementById('formattedSummary').textContent = message;
+            document.getElementById('whatsappDirectLink').href = whatsappUrl;
+            const confirmation = document.getElementById('orderConfirmation');
+            confirmation.classList.remove('hidden');
+            confirmation.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+            // فتح واتساب مباشرة فقط إذا كان الموقع مرفوعاً خارج إطار المعاينة
+            if (!isInIframe) {
+                window.open(whatsappUrl, '_blank', 'noopener');
+            }
+        });
+
+        // نسخ ملخص الطلب
+        function copyOrderSummary() {
+            const text = document.getElementById('formattedSummary').textContent;
+            const btnText = document.getElementById('copyBtnText');
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => {
+                    btnText.textContent = "تم النسخ بنجاح!";
+                    setTimeout(() => { btnText.textContent = "نسخ التفاصيل"; }, 2500);
+                });
+            } else {
+                const temp = document.createElement('textarea');
+                temp.value = text;
+                document.body.appendChild(temp);
+                temp.select();
+                document.execCommand('copy');
+                document.body.removeChild(temp);
+                btnText.textContent = "تم النسخ بنجاح!";
+                setTimeout(() => { btnText.textContent = "نسخ التفاصيل"; }, 2500);
+            }
+        }
+    </script>
+</body>
+</html>
