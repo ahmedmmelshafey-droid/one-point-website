@@ -93,7 +93,8 @@
 
                 <!-- أزرار سريعة + زر الموبايل -->
                 <div class="flex items-center gap-3">
-                    <a href="tel:01026618916"
+                    <a href="tel:+201026618916"
+                       aria-label="اتصل الآن"
                        class="hidden md:inline-flex items-center gap-2 bg-cyan-600 hover:bg-cyan-500 text-white text-sm font-bold px-4 py-2.5 rounded-xl shadow-lg shadow-cyan-600/20 transition-all">
                         <i class="fa-solid fa-phone text-sm"></i>
                         <span>اتصل الآن</span>
@@ -119,7 +120,7 @@
             <a href="#reviews" class="mobile-link block py-2.5 px-4 rounded-xl text-gray-200 hover:bg-gray-800 hover:text-amber-400 font-bold">آراء العملاء</a>
             <a href="#request" class="mobile-link block py-2.5 px-4 rounded-xl text-amber-400 bg-amber-500/10 font-bold">اطلب معاينة أو خدمة</a>
             <div class="grid grid-cols-2 gap-2 pt-2">
-                <a href="tel:01026618916" class="flex items-center justify-center gap-2 bg-cyan-600 hover:bg-cyan-500 text-white font-bold py-3 rounded-xl text-sm">
+                <a href="tel:+201026618916" aria-label="اتصال مباشر" class="flex items-center justify-center gap-2 bg-cyan-600 hover:bg-cyan-500 text-white font-bold py-3 rounded-xl text-sm">
                     <i class="fa-solid fa-phone"></i>
                     <span>اتصال مباشر</span>
                 </a>
@@ -258,15 +259,10 @@
             <div class="grid lg:grid-cols-12 gap-12 items-center">
                 <div class="lg:col-span-5">
                     <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-gray-800 to-gray-900 border border-gray-700 p-8 text-center">
-                        <!-- إطار الصورة الشخصية الثابت في قسم من نحن -->
-                        <div class="relative w-32 h-32 mx-auto mb-5">
-                            <div class="w-full h-full rounded-2xl bg-gradient-to-br from-amber-500 to-cyan-500 p-1 shadow-xl overflow-hidden">
-                                <div class="w-full h-full bg-darkBg rounded-xl flex items-center justify-center overflow-hidden relative">
-                                    <img id="founderPhoto" src="./ahmed.jpg" alt="صورة أحمد الشافعي - مؤسس وان بوينت"
-                                         class="w-full h-full object-cover object-top"
-                                         onerror="this.classList.add('hidden'); document.getElementById('founderFallbackIcon').classList.remove('hidden');">
-                                    <i id="founderFallbackIcon" class="hidden fa-solid fa-user-gear text-4xl text-amber-400"></i>
-                                </div>
+                        <!-- شارة تعريفية نظيفة بدون صورة -->
+                        <div class="w-24 h-24 mx-auto rounded-2xl bg-gradient-to-br from-amber-500 to-cyan-500 p-0.5 mb-5 shadow-xl">
+                            <div class="w-full h-full bg-darkBg rounded-[14px] flex items-center justify-center text-3xl text-amber-400">
+                                <i class="fa-solid fa-bolt"></i>
                             </div>
                         </div>
 
@@ -278,8 +274,9 @@
 
                         <!-- زر سريع للاتصال المباشر من بطاقة من نحن -->
                         <div class="mt-5 flex items-center justify-center gap-2.5">
-                            <a href="tel:01026618916"
-                               class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/30 text-xs font-bold transition-all">
+                            <a href="tel:+201026618916"
+                               aria-label="اتصال مباشر برقم 01026618916"
+                               class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/30 text-xs font-bold transition-all">
                                 <i class="fa-solid fa-phone"></i>
                                 <span dir="ltr">01026618916</span>
                             </a>
@@ -692,8 +689,8 @@
                     <p><i class="fa-solid fa-location-dot text-amber-400 ml-2"></i>مدينة أشمون وجميع قرى المركز - المنوفية</p>
                     <p><i class="fa-solid fa-globe text-cyan-400 ml-2"></i>الخدمات الرقمية والتعليمية متاحة أونلاين لجميع المحافظات</p>
                     <p>
-                        <i class="fa-brands fa-whatsapp text-emerald-400 ml-2"></i>
-                        <a href="tel:01026618916" dir="ltr" class="text-gray-200 hover:text-amber-400 font-bold transition-colors">01026618916</a>
+                        <i class="fa-solid fa-phone text-cyan-400 ml-2"></i>
+                        <a href="tel:+201026618916" dir="ltr" class="text-gray-200 hover:text-amber-400 font-bold transition-colors">01026618916</a>
                     </p>
                 </div>
 
@@ -701,7 +698,7 @@
                     <a href="https://wa.me/201026618916?text=السلام%20عليكم%20يا%20بشمهندس%20أحمد%20الشافعي،%20حابب%20أستفسر%20عن%20خدمات%20وان%20بوينت" target="_blank" rel="noopener" aria-label="واتساب" class="w-11 h-11 rounded-xl bg-gray-800 hover:bg-emerald-600 text-gray-300 hover:text-white flex items-center justify-center transition-all">
                         <i class="fa-brands fa-whatsapp text-xl"></i>
                     </a>
-                    <a href="tel:01026618916" aria-label="اتصال هاتفي" class="w-11 h-11 rounded-xl bg-gray-800 hover:bg-cyan-500 text-gray-300 hover:text-gray-950 flex items-center justify-center transition-all">
+                    <a href="tel:+201026618916" aria-label="اتصال هاتفي" class="w-11 h-11 rounded-xl bg-gray-800 hover:bg-cyan-500 text-gray-300 hover:text-gray-950 flex items-center justify-center transition-all">
                         <i class="fa-solid fa-phone text-lg"></i>
                     </a>
                     <a href="#request" aria-label="اطلب خدمة" class="w-11 h-11 rounded-xl bg-gray-800 hover:bg-amber-500 text-gray-300 hover:text-gray-950 flex items-center justify-center transition-all">
@@ -743,30 +740,23 @@
         </div>
     </div>
 
-    <!-- ==================== JavaScript للتفاعل ==================== -->
     <script>
-        // رقم الواتساب الخاص بك بالصيغة الدولية
+        // ثوابت التواصل المباشر والواتساب
+        const PHONE_TEL_HREF = "tel:+201026618916";
         const WHATSAPP_NUMBER = "201026618916";
 
-        // رابط ثابت لصورتك الشخصية داخل مجلد الموقع
-        const FOUNDER_PHOTO_URL = "./ahmed.jpg";
+        // تحديث سنة حقوق الملكية تلقائياً
+        const yearEl = document.getElementById('currentYear');
+        if (yearEl) {
+            yearEl.textContent = new Date().getFullYear();
+        }
 
-        // السنة الحالية في الفوتر
-        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        // التأكد من تفعيل جميع أزرار الاتصال (tel:) بدون أي اعتراض
+        document.querySelectorAll('a[href^="tel:"]').forEach(telLink => {
+            telLink.setAttribute('href', PHONE_TEL_HREF);
+        });
 
-        // تهيئة صورة المؤسس الثابتة
-        (function initFounderPhoto() {
-            const imgEl = document.getElementById('founderPhoto');
-            const iconEl = document.getElementById('founderFallbackIcon');
-            if (!imgEl || !iconEl) return;
-
-            const finalSrc = (FOUNDER_PHOTO_URL && FOUNDER_PHOTO_URL.trim()) || "./ahmed.jpg";
-            imgEl.src = finalSrc;
-            imgEl.classList.remove('hidden');
-            iconEl.classList.add('hidden');
-        })();
-
-        // التحقق مما إذا كان الموقع يعمل داخل معاينة iframe (مثل Canvas)
+        // التحقق مما إذا كان الموقع يعمل داخل معاينة iframe
         const isInIframe = (() => {
             try {
                 return window.self !== window.top;
@@ -775,7 +765,7 @@
             }
         })();
 
-        // اعتراض الروابط الخارجية داخل المعاينة لمنع رسالة خطأ التنقل
+        // اعتراض روابط واتساب فقط داخل إطار المعاينة المدمج
         document.addEventListener('click', function(e) {
             const link = e.target.closest('a[href]');
             if (!link) return;
@@ -800,7 +790,7 @@
                 } catch (err) {}
             }
 
-            summaryEl.textContent = "📞 رقم التواصل / واتساب: 01026618916\n\n💬 نص الرسالة الجاهزة:\n" + decodedMsg;
+            summaryEl.textContent = "📞 رقم الاتصال / واتساب: 01026618916\n\n💬 نص الرسالة الجاهزة:\n" + decodedMsg;
             directLink.href = href;
             confirmation.classList.remove('hidden');
             confirmation.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -936,7 +926,6 @@
             confirmation.classList.remove('hidden');
             confirmation.scrollIntoView({ behavior: 'smooth', block: 'center' });
 
-            // فتح واتساب مباشرة فقط إذا كان الموقع مرفوعاً خارج إطار المعاينة
             if (!isInIframe) {
                 window.open(whatsappUrl, '_blank', 'noopener');
             }
